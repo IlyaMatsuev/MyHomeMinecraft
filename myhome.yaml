@@ -30,6 +30,7 @@ settings:
       required: true
     - label: Mods
       env: MODRINTH_PROJECTS
+      list: true
     - label: Difficulty
       env: DIFFICULTY
       options:
@@ -56,6 +57,7 @@ settings:
           value: true
     - label: Admins
       env: OPS
+      list: true
       required: true
     - label: Whitelist
       env: ENABLE_WHITELIST
@@ -67,3 +69,4 @@ settings:
           value: false
     - label: Whitelisted players
       env: WHITELIST
+      list: true
