@@ -18,7 +18,7 @@ services:
     env_file: .env
     environment:
       # Accept terms & conditions
-      EULA: "TRUE"
+      EULA: true
     # Image's own check, probed every 5s while starting so `npm start` (compose --wait) returns soon after the server is ready
     # 5m start period covers downloading the server and generating the first world
     healthcheck:

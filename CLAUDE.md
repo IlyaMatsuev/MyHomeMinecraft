@@ -8,6 +8,8 @@ Minecraft **Java Edition** server (vanilla gameplay on Fabric, for the server-si
 - `docker-compose.yaml`: container wiring only (port, volume, `EULA`, health check timing for `--wait`). Loads all settings via `env_file: .env`.
 - `.env.example` → copy to `.env` (gitignored, claudeignored): every server setting, passed to the container as-is, so names must be [image env vars](https://docker-minecraft-server.readthedocs.io/en/latest/variables/). `server.properties` is generated from them. Compose refuses to start without `.env`.
 - `data/`: world, logs, generated `server.properties`, `whitelist.json`. Gitignored. **This is the save game. Never delete it.**
+- `myhome.yaml`: manifest for installing with [MyHomeInfra](https://github.com/IlyaMatsuev/MyHomeInfra) (state to migrate, settings shown in its menu, `npm start` / `docker compose down`). It runs the
+  scripts without a terminal, asks for the empty `required` settings itself (keep them empty in `.env.example`) and shows the comments from `.env.example`. Keep both files in sync.
 - `package.json`: npm scripts wrapping Docker Compose (`setup` runs before `start`/`restart`, `status` after), plus Prettier + Husky. No build.
 
 ## Network
@@ -22,7 +24,8 @@ Minecraft **Java Edition** server (vanilla gameplay on Fabric, for the server-si
 ## Commands
 
 ```bash
-npm run setup                             # scripts/setup.js: create .env if missing, ask for empty SERVER_ADDRESS / OPS / ENABLE_WHITELIST / WHITELIST, save to .env
+npm run setup                             # scripts/setup.js: create .env if missing, ask for empty SERVER_ADDRESS / VERSION / OPS / ENABLE_WHITELIST / WHITELIST, save to .env.
+                                          # Without a terminal it fails on empty values, except WHITELIST, which gets OPS
 npm start                                 # setup + start / apply config changes, waits until healthy (compose --wait), then status
 npm restart                               # same, but force-recreates the container
 npm run status                            # scripts/status.js: container state, Docker health (mc-health ping), SERVER_ADDRESS:SERVER_PORT
@@ -38,9 +41,9 @@ npm run prettier -- <file>                # format
   both players' launchers have the new version. World upgrades are one-way, so back up `data/` first and never downgrade.
   To find the latest release:
   `curl -s https://piston-meta.mojang.com/mc/game/version_manifest_v2.json | python3 -c 'import json,sys; print(json.load(sys.stdin)["latest"]["release"])'`
-- `ONLINE_MODE=FALSE` by default (players use TLauncher). Offline mode allows unofficial launchers, but usernames are then unverified and
-  `OPS`/`WHITELIST` entries need a `:offline` suffix, otherwise the image resolves them to the official account's UUID and they
-  won't match. Switching modes later changes every player's UUID (inventories/progress don't carry over).
+- `ONLINE_MODE=false` by default (players use TLauncher). Offline mode allows unofficial launchers, but usernames are then unverified and
+  `OPS`/`WHITELIST` entries need a `:offline` suffix (`scripts/setup.js` adds the missing ones), otherwise the image resolves them to
+  the official account's UUID and they won't match. Switching modes later changes every player's UUID (inventories/progress don't carry over).
 - Offline mode can't verify names, so EasyAuth (`MODRINTH_PROJECTS=fabric-api,easyauth`) makes players `/register` a password and
   `/login` on every join. Only server-side mods: players must be able to join with a plain vanilla client. The image doesn't fetch mod
   dependencies by default, so list them explicitly (EasyAuth needs `fabric-api`, Universal Graves needs `polymer`). Its config lives in `data/config/EasyAuth/`.
