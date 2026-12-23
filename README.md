@@ -20,6 +20,8 @@ npm start
 On the first run `npm start` creates `.env` from [`.env.example`](.env.example) and asks for some defaults for the server (address, admin usernames, whitelisting, etc.).
 The answers are saved to `.env`
 
+Without a terminal, `npm start` can't ask, so it fails if `SERVER_ADDRESS`, `OPS` or `ENABLE_WHITELIST` is empty. If only `WHITELIST` is empty, it whitelists the admins.
+
 Once the Minecraft server is ready, it prints the address to connect to:
 
 ```
@@ -27,6 +29,14 @@ Container: running
 Server:    ready to connect
 Address:   192.168.0.10:25565
 ```
+
+### Homelab server
+
+[MyHomeInfra](https://github.com/IlyaMatsuev/MyHomeInfra) can install the server on a homelab machine, using [myhome.yaml](myhome.yaml). Its menu creates `.env`, asks for
+the address, the admins and whether to enable the whitelist, then runs `npm start`. Change the other settings in the project's Settings in the menu.
+
+- Uninstalling only removes the container, `.env` and the world in `data/` stay
+- When migrating from another server, stop the old one with `docker compose down` first, so the world is saved. `.env` and `data/` are copied from it
 
 ### Connect
 
@@ -84,6 +94,12 @@ To check the server status and exposed address:
 
 ```bash
 npm run status
+```
+
+To test the setup script:
+
+```bash
+npm test
 ```
 
 ## ❓ Questions

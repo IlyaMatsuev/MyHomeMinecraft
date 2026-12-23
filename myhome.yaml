@@ -1,0 +1,67 @@
+# The manifest for installing My Home Minecraft with MyHomeInfra (https://github.com/IlyaMatsuev/MyHomeInfra)
+
+title: Minecraft
+
+# Stop the old server before migrating, so that the world is saved
+state:
+  - .env
+  - data
+
+scripts:
+  install: npm start
+  # Keeps the world, which is in data/
+  uninstall: docker compose down
+
+settings:
+  vars:
+    - label: Server address
+      env: SERVER_ADDRESS
+      required: true
+    - label: Server port
+      env: SERVER_PORT
+    - label: Timezone
+      env: TZ
+    - label: Memory
+      env: MEMORY
+    - label: Server description
+      env: MOTD
+    - label: Minecraft version
+      env: VERSION
+    - label: Difficulty
+      env: DIFFICULTY
+      options:
+        - value: peaceful
+        - value: easy
+        - value: normal
+        - value: hard
+    - label: Game mode
+      env: MODE
+      options:
+        - value: survival
+        - value: creative
+        - value: adventure
+        - value: spectator
+    - label: Max players
+      env: MAX_PLAYERS
+
+    # TRUE and FALSE need the quotes, YAML would turn them into lowercase booleans
+    - label: Launchers
+      env: ONLINE_MODE
+      options:
+        - label: Any, including unofficial ones
+          value: "FALSE"
+        - label: Only official Minecraft accounts
+          value: "TRUE"
+    - label: Admins
+      env: OPS
+      required: true
+    - label: Whitelist
+      env: ENABLE_WHITELIST
+      required: true
+      options:
+        - label: Enabled
+          value: "TRUE"
+        - label: Disabled
+          value: "FALSE"
+    - label: Whitelisted players
+      env: WHITELIST
