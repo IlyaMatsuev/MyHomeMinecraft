@@ -8,14 +8,13 @@ const readline = require('node:readline/promises');
 
 const MC_USERNAME_REGEX = /^\w{3,16}$/;
 const HOSTNAME_REGEX = /^[\w.-]+$/;
+const VERSION_REGEX = /^\d[\w.-]*$/;
 const QUOTED_VALUE_REGEX = /^(["'])(.*)\1$/;
 const YES_NO_REGEX = /^(y(es)?|no?)$/i;
 // Loopback, Docker/VM bridges and VPNs: not reachable by players on the LAN
 const VIRTUAL_INTERFACE_REGEX = /^(lo|docker|br-|veth|virbr|tailscale|wg)/;
-// `KEY=value` line in .env, value captured
 const ENV_LINE_REGEX = key => new RegExp(`^${key}=(.*)$`, 'm');
 
-// Ansible opens a terminal for the input, but nobody sees the questions there: it captures the output
 const hasTerminal = Boolean(process.stdin.isTTY && process.stdout.isTTY);
 
 const projectRootPath = path.join(__dirname, '..');
@@ -45,6 +44,10 @@ async function main() {
         // Empty answer is only allowed when there's a detected IP to fall back to
         const address = await askMatching(question, HOSTNAME_REGEX, 'Hostname or IP only, no port.', Boolean(serverIp));
         env = set(env, 'SERVER_ADDRESS', address || serverIp);
+    }
+
+    if (!get(env, 'VERSION')) {
+        env = set(env, 'VERSION', await askMatching('Minecraft version (e.g. 26.3): ', VERSION_REGEX, 'A specific release, not LATEST.'));
     }
 
     if (!get(env, 'ONLINE_MODE')) {

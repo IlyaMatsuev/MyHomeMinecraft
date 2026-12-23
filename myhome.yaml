@@ -1,6 +1,6 @@
 # The manifest for installing My Home Minecraft with MyHomeInfra (https://github.com/IlyaMatsuev/MyHomeInfra)
 
-title: Minecraft
+title: MyHome Minecraft
 
 # Stop the old server before migrating, so that the world is saved
 state:
@@ -27,6 +27,9 @@ settings:
       env: MOTD
     - label: Minecraft version
       env: VERSION
+      required: true
+    - label: Mods
+      env: MODRINTH_PROJECTS
     - label: Difficulty
       env: DIFFICULTY
       options:

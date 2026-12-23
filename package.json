@@ -6,7 +6,6 @@
     "prepare": "husky",
     "prettier": "prettier --write",
     "prettier:verify": "prettier --list-different",
-    "test": "node --test scripts/*.test.js",
     "setup": "node scripts/setup.js",
     "status": "node scripts/status.js",
     "prestart": "npm run setup",

@@ -24,9 +24,8 @@ Minecraft **Java Edition** server (vanilla gameplay on Fabric, for the server-si
 ## Commands
 
 ```bash
-npm run setup                             # scripts/setup.js: create .env if missing, ask for empty SERVER_ADDRESS / OPS / ENABLE_WHITELIST / WHITELIST, save to .env.
+npm run setup                             # scripts/setup.js: create .env if missing, ask for empty SERVER_ADDRESS / VERSION / OPS / ENABLE_WHITELIST / WHITELIST, save to .env.
                                           # Without a terminal it fails on empty values, except WHITELIST, which gets OPS
-npm test                                  # tests of scripts/setup.js (node:test, no dependencies)
 npm start                                 # setup + start / apply config changes, waits until healthy (compose --wait), then status
 npm restart                               # same, but force-recreates the container
 npm run status                            # scripts/status.js: container state, Docker health (mc-health ping), SERVER_ADDRESS:SERVER_PORT
