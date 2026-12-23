@@ -6,7 +6,7 @@ const path = require('node:path');
 const { test } = require('node:test');
 
 const UUID = '069a79f4-44e9-4726-a5be-fca90e38aaf5';
-const REQUIRED = { SERVER_ADDRESS: 'mc.example.com', OPS: 'Homer', ENABLE_WHITELIST: 'FALSE' };
+const REQUIRED = { SERVER_ADDRESS: 'mc.example.com', OPS: 'Homer', ENABLE_WHITELIST: 'false' };
 
 test('adds the missing :offline suffix to the names in OPS and WHITELIST', t => {
     const { env } = setup(t, { ...REQUIRED, OPS: 'Homer,Marge:offline', WHITELIST: `Bart,${UUID}` });
@@ -23,14 +23,20 @@ test('reads the names saved with quotes and spaces', t => {
 });
 
 test('leaves the names without a suffix in online mode', t => {
-    const { env } = setup(t, { ...REQUIRED, ONLINE_MODE: 'TRUE', WHITELIST: 'Bart' });
+    const { env } = setup(t, { ...REQUIRED, ONLINE_MODE: 'true', WHITELIST: 'Bart' });
 
     assert.match(env, /^OPS=Homer$/m);
     assert.match(env, /^WHITELIST=Bart$/m);
 });
 
 test('whitelists OPS when WHITELIST is empty and there is no terminal', t => {
-    const { env } = setup(t, { ...REQUIRED, ENABLE_WHITELIST: 'TRUE' });
+    const { env } = setup(t, { ...REQUIRED, ENABLE_WHITELIST: 'true' });
+
+    assert.match(env, /^WHITELIST=Homer:offline$/m);
+});
+
+test('accepts uppercase values', t => {
+    const { env } = setup(t, { ...REQUIRED, ONLINE_MODE: 'FALSE', ENABLE_WHITELIST: 'TRUE' });
 
     assert.match(env, /^WHITELIST=Homer:offline$/m);
 });
@@ -42,7 +48,7 @@ test('leaves WHITELIST empty when the whitelist is disabled', t => {
 });
 
 test('changes nothing on the second run', t => {
-    const { status, env, run } = setup(t, { ...REQUIRED, OPS: 'Homer,Marge', ENABLE_WHITELIST: 'TRUE' });
+    const { status, env, run } = setup(t, { ...REQUIRED, OPS: 'Homer,Marge', ENABLE_WHITELIST: 'true' });
 
     assert.equal(status, 0);
     assert.equal(run().env, env);

@@ -44,14 +44,13 @@ settings:
     - label: Max players
       env: MAX_PLAYERS
 
-    # TRUE and FALSE need the quotes, YAML would turn them into lowercase booleans
     - label: Launchers
       env: ONLINE_MODE
       options:
         - label: Any, including unofficial ones
-          value: "FALSE"
+          value: false
         - label: Only official Minecraft accounts
-          value: "TRUE"
+          value: true
     - label: Admins
       env: OPS
       required: true
@@ -60,8 +59,8 @@ settings:
       required: true
       options:
         - label: Enabled
-          value: "TRUE"
+          value: true
         - label: Disabled
-          value: "FALSE"
+          value: false
     - label: Whitelisted players
       env: WHITELIST

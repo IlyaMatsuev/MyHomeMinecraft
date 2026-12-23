@@ -49,7 +49,7 @@ async function main() {
 
     if (!get(env, 'ONLINE_MODE')) {
         const offline = await askYesNo('Allow unofficial launchers like TLauncher (offline mode)? [Y/n] ', true);
-        env = set(env, 'ONLINE_MODE', offline ? 'FALSE' : 'TRUE');
+        env = set(env, 'ONLINE_MODE', offline ? 'false' : 'true');
     }
 
     if (!get(env, 'OPS')) {
@@ -59,10 +59,10 @@ async function main() {
 
     if (!get(env, 'ENABLE_WHITELIST')) {
         const enable = await askYesNo('Enable whitelist? [y/N] ');
-        env = set(env, 'ENABLE_WHITELIST', enable ? 'TRUE' : 'FALSE');
+        env = set(env, 'ENABLE_WHITELIST', enable ? 'true' : 'false');
     }
 
-    if (get(env, 'ENABLE_WHITELIST').toUpperCase() === 'TRUE' && !get(env, 'WHITELIST')) {
+    if (get(env, 'ENABLE_WHITELIST').toLowerCase() === 'true' && !get(env, 'WHITELIST')) {
         // Admins are always whitelisted
         const admins = getNames(env, 'OPS');
         const names = hasTerminal ? await askWhitelist(admins) : admins;
@@ -93,7 +93,7 @@ function getNames(env, key) {
 
 // Offline players get a name-based UUID: `:offline` makes the image generate it instead of looking up the official account
 function addOfflineSuffix(env, key) {
-    if (get(env, 'ONLINE_MODE').toUpperCase() !== 'FALSE' || !get(env, key)) {
+    if (get(env, 'ONLINE_MODE').toLowerCase() !== 'false' || !get(env, key)) {
         return env;
     }
     // The image also accepts UUIDs, which don't need the suffix

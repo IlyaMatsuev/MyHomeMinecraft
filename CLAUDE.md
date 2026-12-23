@@ -42,7 +42,7 @@ npm run prettier -- <file>                # format
   both players' launchers have the new version. World upgrades are one-way, so back up `data/` first and never downgrade.
   To find the latest release:
   `curl -s https://piston-meta.mojang.com/mc/game/version_manifest_v2.json | python3 -c 'import json,sys; print(json.load(sys.stdin)["latest"]["release"])'`
-- `ONLINE_MODE=FALSE` by default (players use TLauncher). Offline mode allows unofficial launchers, but usernames are then unverified and
+- `ONLINE_MODE=false` by default (players use TLauncher). Offline mode allows unofficial launchers, but usernames are then unverified and
   `OPS`/`WHITELIST` entries need a `:offline` suffix (`scripts/setup.js` adds the missing ones), otherwise the image resolves them to
   the official account's UUID and they won't match. Switching modes later changes every player's UUID (inventories/progress don't carry over).
 - Offline mode can't verify names, so EasyAuth (`MODRINTH_PROJECTS=fabric-api,easyauth`) makes players `/register` a password and
